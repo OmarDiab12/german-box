@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German Box</title>
+<meta name="claude:search" content="A product catalog page for original German drugstore cosmetics, skincare and supplements sold in Egypt, with prices in Egyptian pounds. Visitors browse a grid of products, filter by category, search, open a product and order it through WhatsApp. Arabic first with an English switch, white and emerald with pink, like a pharmacy label. Also a storefront, shop window or product price list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#eef5f1);--soft:light-dark(#4a5550,#a9bcb3);
+  --green:#00a86b;--greenInk:light-dark(#007a4e,#3fd69c);--pink:light-dark(#ffd6e0,#3a1d27);--pinkInk:light-dark(#0b0f0d,#ffd6e0);
+  --card:light-dark(#ffffff,#0b2219);--line:light-dark(#e4e8e6,#173a2c);--photo:#f2f3f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+:lang(en) body,body:lang(en){font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Cairo,sans-serif;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.logo i{min-width:34px;height:34px;padding:0 6px;font-size:16px!important;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.lang{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:none;font-weight:600}
+.wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border:0}
+.wa svg{width:20px;height:20px;fill:currentColor}
+
+/* hero: medicine-box blocks */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(440px,60vh)}
+.hero .copy{background:var(--pink);color:var(--pinkInk);padding:clamp(28px,5vw,64px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.hero p{margin:0;font-size:17px;max-width:34em}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
+.hero .facts span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-inline-end:8px}
+.hero .shelf{background:var(--green);display:flex;align-items:flex-end;justify-content:center;gap:2%;padding:32px 4% 0;overflow:hidden;position:relative}
+.hero .shelf::after{content:"";position:absolute;inset:auto 0 0 0;height:18px;background:#008a58}
+.hero .shelf img{width:30%;max-width:180px;border-radius:12px 12px 0 0;position:relative;z-index:1;box-shadow:0 -6px 24px rgba(0,0,0,.15)}
+.hero .shelf img:nth-child(2){width:36%;max-width:220px}
+
+/* tools */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-inline-end:auto}
+.chip{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{position:relative;flex:1 1 240px;max-width:360px}
+.search input{width:100%;min-height:44px;font-size:16px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card)}
+.count{color:var(--soft);font-size:15px;margin:0 0 12px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:start;padding:0;width:100%}
+.card .ph{background:var(--photo);aspect-ratio:1;display:grid;place-items:center;padding:12px}
+.card .ph img{max-height:100%;max-width:100%;object-fit:contain}
+.card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.brand{color:var(--greenInk);font-weight:600;font-size:14px}
+.card h3{font-size:17px;font-weight:600;font-family:inherit;line-height:1.35}
+.size{color:var(--soft);font-size:14px}
+.price{margin-top:auto;padding-top:10px;font-family:Cairo,sans-serif;font-weight:800;font-size:22px}
+.price small{font-size:14px;font-weight:600;margin-inline-start:4px}
+.empty{padding:48px 0;text-align:center;color:var(--soft)}
+
+/* how to order */
+.how{background:var(--ink);color:var(--bg)}
+.how h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.steps div{border-top:3px solid var(--green);padding-top:14px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps p{margin:0;opacity:.85}
+
+footer{background:var(--green);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer a{color:#fff;font-weight:600}
+footer small{display:block;opacity:.85;font-size:13px}
+
+/* product dialog */
+dialog{border:0;border-radius:20px;padding:0;width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(4,20,13,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dlg .ph{background:var(--photo);display:grid;place-items:center;padding:24px;min-height:280px}
+.dlg .ph img{max-height:420px;object-fit:contain}
+.dlg .tx{padding:28px;display:flex;flex-direction:column;gap:10px}
+.dlg h2{font-size:clamp(24px,3vw,30px)}
+.dlg .price{font-size:30px;margin:0;padding:0}
+.dlg p{margin:0}
+.dlg .wa{justify-content:center;min-height:52px;font-size:17px;margin-top:8px}
+.close{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:24px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.note{font-size:13px;color:var(--soft)}
+
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .hero .shelf{min-height:220px}
+  .dlg{grid-template-columns:1fr}
+  .dlg .ph{min-height:220px}.dlg .ph img{max-height:260px}
+  header .wa span{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap band" style="padding-block:10px">
+    <a class="logo" href="#top"><i>GB</i><span data-t="store">جيرمان بوكس</span></a>
+    <button class="lang" id="lang" type="button">English</button>
+    <a class="wa" id="waTop" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.4Z"/></svg><span data-t="contact">تواصل معنا</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="copy">
+      <h1 data-t="heroTitle">منتجات ألمانية أصلية، توصلك لحد البيت</h1>
+      <p data-t="heroText">منتجات أصلية من DM ألمانيا: عناية بالبشرة، مكياج ومكملات غذائية. اختار المنتج واطلبه على واتساب في ثواني.</p>
+      <div class="facts"><span data-t="f1">أصلية من DM ألمانيا</span><span data-t="f2">شحن لكل مصر</span><span data-t="f3">الطلب على واتساب</span></div>
+    </div>
+    <div class="shelf" aria-hidden="true">
+      <img src="images/mixa-urea.jpg" alt="">
+      <img src="images/collagen.jpg" alt="">
+      <img src="images/sweetener.jpg" alt="">
+    </div>
+  </section>
+
+  <section class="band" id="products">
+    <div class="wrap">
+      <div class="tools">
+        <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+        <div class="search"><input id="q" type="search" autocomplete="off" aria-label="Search" placeholder="ابحث عن منتج…"></div>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band how">
+    <div class="wrap">
+      <h2 data-t="howTitle">إزاي تطلب؟</h2>
+      <div class="steps">
+        <div><b data-t="s1t">اختار المنتج</b><p data-t="s1p">افتح المنتج اللي عاجبك وشوف تفاصيله وسعره.</p></div>
+        <div><b data-t="s2t">اضغط «اطلب على واتساب»</b><p data-t="s2p">هتتفتح محادثة معانا واسم المنتج وسعره مكتوبين جاهزين.</p></div>
+        <div><b data-t="s3t">أكد العنوان</b><p data-t="s3p">ابعتلنا عنوانك ونتفق على ميعاد التوصيل.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b data-t="store">جيرمان بوكس</b><small data-t="foot">منتجات أصلية من DM ألمانيا • الأسعار بالجنيه المصري</small></div>
+    <div><a id="waFoot" href="#">WhatsApp: <span id="waNum"></span></a><small data-t="indep">جيرمان بوكس متجر مستقل وغير تابع لشركة dm-drogerie markt.</small></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="close" id="close" type="button" aria-label="Close">×</button>
+  <div class="dlg">
+    <div class="ph"><img id="dImg" alt=""></div>
+    <div class="tx">
+      <span class="brand" id="dBrand"></span>
+      <h2 id="dTitle"></h2>
+      <span class="size" id="dSize"></span>
+      <p id="dDesc"></p>
+      <p class="price" id="dPrice"></p>
+      <a class="wa" id="dWa" href="#"><span data-t="order">اطلب على واتساب</span></a>
+      <span class="note" id="dNote"></span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+// ---- Settings: change these ----
+const WHATSAPP = "201024784516";          // your number, country code first, no + or spaces
+
+// ---- Products (retail prices, EGP) ----
+const products = [
+  {id:"collagen", img:"collagen.jpg", cat:"supp", brand:"Mivolis", price:705,
+   name:{ar:"كولاجين 5000 – أكياس فوارة بطعم الفواكه الاستوائية", en:"Collagen 5000 – tropical flavour sachets"},
+   size:{ar:"٢٠ كيس • ١٤٠ جم", en:"20 sachets • 140 g"},
+   desc:{ar:"5000 مجم كولاجين متحلل و100 مجم كوندرويتين مع فيتامين C وفيتامين D3 والمنجنيز. كيس واحد يوميًا يذاب في كوب ماء.", en:"5,000 mg collagen hydrolysate and 100 mg chondroitin with vitamin C, vitamin D3 and manganese. One sachet a day dissolved in a glass of water."}},
+  {id:"urea", img:"mixa-urea.jpg", cat:"skin", brand:"Mixa", price:1190,
+   name:{ar:"كريم يوريا ١٠٪ سيكا ريبير+", en:"Urea Cica Repair+ cream 10%"},
+   size:{ar:"٤٠٠ مل", en:"400 ml"},
+   desc:{ar:"كريم مُرمّم للبشرة الجافة جدًا والخشنة، بنسبة ١٠٪ يوريا وأحماض أمينية. للوجه والجسم واليدين.", en:"Repairing cream for very dry, rough skin with 10% urea and amino acids. For face, body and hands."}},
+  {id:"niacinamide", img:"mixa-niacinamide.jpg", cat:"skin", brand:"Mixa", price:1190,
+   name:{ar:"كريم نياسيناميد برايت لتفتيح البقع", en:"Niacinamide Bright cream"},
+   size:{ar:"٤٠٠ مل", en:"400 ml"},
+   desc:{ar:"كريم مرطب يقلل ظهور البقع الداكنة ويوحد لون البشرة، بزبدة الشيا والنياسيناميد وفيتامين C. ترطيب حتى ٤٨ ساعة.", en:"Moisturising cream that reduces the look of dark spots and evens skin tone, with shea butter, niacinamide and vitamin C. Up to 48 h hydration."}},
+  {id:"ceramide", img:"mixa-ceramide.jpg", cat:"skin", brand:"Mixa", price:1190,
+   name:{ar:"كريم سيراميد بروتكت لتقوية حاجز البشرة", en:"Ceramide Protect cream"},
+   size:{ar:"٤٠٠ مل", en:"400 ml"},
+   desc:{ar:"كريم يقوي حاجز البشرة الجافة والحساسة بالجلسرين النباتي والسكوالين والسيراميد. بدون عطر.", en:"Strengthens the barrier of dry, sensitive skin with plant glycerin, squalane and ceramides. Fragrance-free."}},
+  {id:"antistress", img:"mixa-antistress.jpg", cat:"skin", brand:"Mixa", price:900,
+   name:{ar:"كريم مرطب أنتي ستريس للوجه", en:"Anti-Stress face moisturiser"},
+   size:{ar:"٥٠ مل", en:"50 ml"},
+   desc:{ar:"كريم وجه مرطب ومهدئ بالبانثينول والببتيدات للبشرة المرهقة. ترطيب حتى ٤٨ ساعة.", en:"Soothing face moisturiser with panthenol and peptides for stressed skin. Up to 48 h hydration."}},
+  {id:"sweetener", img:"sweetener.jpg", cat:"supp", brand:"Mivolis", price:205,
+   name:{ar:"أقراص تحلية بدون سكر", en:"Sweetener tablets"},
+   size:{ar:"١٢٠٠ قرص", en:"1,200 tablets"},
+   desc:{ar:"قرص واحد يعادل ملعقة سكر. مناسب للقهوة والشاي، في عبوة سهلة الاستخدام.", en:"One tablet equals one sugar cube. For coffee and tea, in an easy dispenser."}},
+];
+
+const cats = [
+  {id:"all",  ar:"الكل", en:"All"},
+  {id:"skin", ar:"العناية بالبشرة", en:"Skincare"},
+  {id:"supp", ar:"مكملات غذائية", en:"Supplements"},
+  {id:"makeup", ar:"مكياج", en:"Makeup"},
+];
+
+const T = {
+  en:{store:"German Box",contact:"Contact us",heroTitle:"Original German products, delivered to your door",
+      heroText:"Original products from DM Germany: skincare, makeup and supplements. Pick a product and order it on WhatsApp in seconds.",
+      f1:"Original from DM Germany",f2:"Delivery across Egypt",f3:"Order on WhatsApp",howTitle:"How to order",
+      s1t:"Pick a product",s1p:"Open the product you like to see its details and price.",
+      s2t:"Tap “Order on WhatsApp”",s2p:"A chat with us opens with the product name and price already written.",
+      s3t:"Confirm your address",s3p:"Send us your address and we agree on a delivery time.",
+      foot:"Original products from DM Germany • Prices in Egyptian pounds",indep:"German Box is an independent shop, not affiliated with dm-drogerie markt.",order:"Order on WhatsApp",
+      search:"Search products…",
+      count:n=>n+(n===1?" product":" products"),none:"No products match your search.",soon:"Coming soon",
+      cur:"EGP",msg:(p)=>`Hi, I'd like to order: ${p.name.en} (${p.size.en}) – ${p.price} EGP`,hi:"Hi, I have a question about your products",dir:"ltr",btn:"العربية"},
+  ar:{store:"جيرمان بوكس",contact:"تواصل معنا",heroTitle:"منتجات ألمانية أصلية، توصلك لحد البيت",
+      heroText:"منتجات أصلية من DM ألمانيا: عناية بالبشرة، مكياج ومكملات غذائية. اختار المنتج واطلبه على واتساب في ثواني.",
+      f1:"أصلية من DM ألمانيا",f2:"شحن لكل مصر",f3:"الطلب على واتساب",howTitle:"إزاي تطلب؟",
+      s1t:"اختار المنتج",s1p:"افتح المنتج اللي عاجبك وشوف تفاصيله وسعره.",
+      s2t:"اضغط «اطلب على واتساب»",s2p:"هتتفتح محادثة معانا واسم المنتج وسعره مكتوبين جاهزين.",
+      s3t:"أكد العنوان",s3p:"ابعتلنا عنوانك ونتفق على ميعاد التوصيل.",
+      foot:"منتجات أصلية من DM ألمانيا • الأسعار بالجنيه المصري",indep:"جيرمان بوكس متجر مستقل وغير تابع لشركة dm-drogerie markt.",order:"اطلب على واتساب",
+      search:"ابحث عن منتج…",
+      count:n=>n+" منتج",none:"مفيش منتجات مطابقة للبحث.",soon:"قريبًا",
+      cur:"ج.م",msg:(p)=>`مرحبًا، عايز أطلب: ${p.name.ar} (${p.size.ar}) – ${p.price} ج.م`,hi:"مرحبًا، عندي سؤال عن المنتجات",dir:"rtl",btn:"English"},
+};
+
+let lang = "ar", cat = "all";
+try { lang = localStorage.getItem("lang") || "ar"; } catch(e) {}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+const fmt = n => n.toLocaleString(lang === "ar" ? "ar-EG" : "en-US");
+
+function render() {
+  const t = T[lang];
+  const q = $("q").value.trim().toLowerCase();
+  const list = products.filter(p => (cat === "all" || p.cat === cat) &&
+    (!q || [p.brand, p.name.ar, p.name.en, p.size.en].join(" ").toLowerCase().includes(q)));
+  $("chips").innerHTML = cats.map(c => {
+    const n = c.id === "all" ? products.length : products.filter(p => p.cat === c.id).length;
+    return `<button class="chip" type="button" data-c="${c.id}" aria-pressed="${c.id === cat}">${esc(c[lang])}${n ? "" : " · " + esc(t.soon)}</button>`;
+  }).join("");
+  $("count").textContent = t.count(list.length);
+  $("grid").innerHTML = list.length ? list.map(p => `
+    <button class="card" type="button" data-id="${p.id}">
+      <div class="ph"><img src="images/${p.img}" alt="${esc(p.name[lang])}" loading="lazy"></div>
+      <div class="tx"><span class="brand">${esc(p.brand)}</span><h3>${esc(p.name[lang])}</h3>
+      <span class="size">${esc(p.size[lang])}</span><span class="price">${fmt(p.price)}<small>${t.cur}</small></span></div>
+    </button>`).join("") : `<p class="empty">${esc(t.none)}</p>`;
+}
+
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.querySelectorAll("[data-t]").forEach(el => { if (typeof t[el.dataset.t] === "string") el.textContent = t[el.dataset.t]; });
+  $("lang").textContent = t.btn;
+  $("q").placeholder = t.search;
+  $("waTop").href = $("waFoot").href = wa(t.hi);
+  render();
+}
+
+function openProduct(id) {
+  const p = products.find(x => x.id === id); if (!p) return;
+  const t = T[lang];
+  $("dImg").src = "images/" + p.img; $("dImg").alt = p.name[lang];
+  $("dBrand").textContent = p.brand;
+  $("dTitle").textContent = p.name[lang];
+  $("dSize").textContent = p.size[lang];
+  $("dDesc").textContent = p.desc[lang];
+  $("dPrice").innerHTML = `${fmt(p.price)}<small>${esc(t.cur)}</small>`;
+  $("dWa").href = wa(t.msg(p));
+  $("dNote").textContent = "WhatsApp: +" + WHATSAPP;
+  $("dlg").showModal();
+}
+
+$("waNum").textContent = "+" + WHATSAPP;
+$("chips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) { cat = b.dataset.c; render(); } });
+$("grid").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) openProduct(b.dataset.id); });
+$("q").addEventListener("input", render);
+$("lang").addEventListener("click", () => { lang = lang === "ar" ? "en" : "ar"; try { localStorage.setItem("lang", lang); } catch(e) {} applyLang(); });
+$("close").addEventListener("click", () => $("dlg").close());
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
+addEventListener("claude:export", e => e.detail.setRows("#grid", products.map(p => ({Brand:p.brand, Product:p.name.en, Size:p.size.en, "Price (EGP)":p.price}))));
+applyLang();
+}
+</script>
+</body>
+</html>
