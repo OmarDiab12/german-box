@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#eef5f1);--soft:light-dark(#4a5550,#a9bcb3);
   --green:#00a86b;--greenInk:light-dark(#007a4e,#3fd69c);--pink:light-dark(#ffd6e0,#3a1d27);--pinkInk:light-dark(#0b0f0d,#ffd6e0);
-  --card:light-dark(#ffffff,#0b2219);--line:light-dark(#e4e8e6,#173a2c);--photo:#f2f3f5}
+  --card:light-dark(#ffffff,#0b2219);--line:light-dark(#e4e8e6,#173a2c);--photo:#ffffff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -121,9 +121,9 @@ dialog::backdrop{background:rgba(4,20,13,.6)}
       <div class="facts"><span data-t="f1">أصلية من DM ألمانيا</span><span data-t="f2">شحن لكل مصر</span><span data-t="f3">الطلب على واتساب</span></div>
     </div>
     <div class="shelf" aria-hidden="true">
-      <img src="images/mixa-urea.jpg" alt="">
+      <img src="images/haarvital.jpg" alt="">
       <img src="images/collagen.jpg" alt="">
-      <img src="images/sweetener.jpg" alt="">
+      <img src="images/omega.jpg" alt="">
     </div>
   </section>
 
@@ -180,10 +180,49 @@ const WHATSAPP = "201024784516";          // your number, country code first, no
 
 // ---- Products (retail prices, EGP) ----
 const products = [
-  {id:"collagen", img:"collagen.jpg", cat:"supp", brand:"Mivolis", price:705,
-   name:{ar:"كولاجين 5000 – أكياس فوارة بطعم الفواكه الاستوائية", en:"Collagen 5000 – tropical flavour sachets"},
+  // ---- Supplements ----
+  {id:"collagen", img:"collagen.jpg", cat:"supp", brand:"Mivolis", price:700,
+   name:{ar:"كولاجين 5000 – أكياس بطعم الفواكه الاستوائية", en:"Collagen 5000 – tropical flavour sachets"},
    size:{ar:"٢٠ كيس • ١٤٠ جم", en:"20 sachets • 140 g"},
    desc:{ar:"5000 مجم كولاجين متحلل و100 مجم كوندرويتين مع فيتامين C وفيتامين D3 والمنجنيز. كيس واحد يوميًا يذاب في كوب ماء.", en:"5,000 mg collagen hydrolysate and 100 mg chondroitin with vitamin C, vitamin D3 and manganese. One sachet a day dissolved in a glass of water."}},
+  {id:"kollagenpulver", img:"kollagenpulver.jpg", cat:"supp", brand:"Mivolis", price:850,
+   name:{ar:"بودرة كولاجين نقي ١٠٠٪", en:"Collagen powder, 100% pure"},
+   size:{ar:"٢٠٠ جم", en:"200 g"},
+   desc:{ar:"كولاجين متحلل نقي ١٠٠٪ بدون طعم أو رائحة، بدون سكر مضاف أو إضافات. يذاب في الماء أو العصير أو القهوة.", en:"100% pure collagen hydrolysate, neutral taste and smell, no added sugar or additives. Mix into water, juice or coffee."}},
+  {id:"omega", img:"omega.jpg", cat:"supp", brand:"Mivolis", price:400,
+   name:{ar:"أوميجا ٣ – ١٠٠٠", en:"Omega-3 1000"},
+   size:{ar:"٦٠ كبسولة", en:"60 capsules"},
+   desc:{ar:"1000 مجم زيت سمك بحري، منها 300 مجم أحماض أوميجا ٣ (160 مجم EPA و100 مجم DHA) مع فيتامين E.", en:"1,000 mg sea fish oil with 300 mg omega-3 fatty acids (160 mg EPA, 100 mg DHA) plus vitamin E."}},
+  {id:"haarvital", img:"haarvital.jpg", cat:"supp", brand:"Mivolis", price:290,
+   name:{ar:"هير فيتال كومبلكس + بيوتين للشعر", en:"Hair Vital Complex + Biotin"},
+   size:{ar:"٦٠ كبسولة", en:"60 capsules"},
+   desc:{ar:"مكمل غذائي للشعر يحتوي على 1000 ميكروجرام بيوتين و50 مجم إل-سيستين مع السيلينيوم والزنك والنحاس.", en:"Hair supplement with 1,000 µg biotin and 50 mg L-cystine, plus selenium, zinc and copper."}},
+  {id:"biotin", img:"biotin.jpg", cat:"supp", brand:"Mivolis", price:400,
+   name:{ar:"بيوتين ٥ مجم", en:"Biotin 5 mg"},
+   size:{ar:"٦٠ قرص", en:"60 tablets"},
+   desc:{ar:"5 مجم بيوتين في كل قرص، جرعة عالية. قرص واحد يوميًا.", en:"5 mg biotin per tablet, high dose. One tablet a day."}},
+  {id:"brause", img:"brause.jpg", cat:"supp", brand:"Mivolis", price:170,
+   name:{ar:"أقراص فوارة – ٦ أنواع", en:"Effervescent tablets – 6 types"},
+   size:{ar:"٢٠ قرص فوار", en:"20 effervescent tablets"},
+   desc:{ar:"متوفر: حديد + فيتامين C، فيتامين C، ماغنسيوم، كالسيوم، ملتي مينرال، ملتي فيتامين. بدون سكر مضاف. اكتب النوع اللي عايزه في رسالة الواتساب.", en:"Available: Iron + Vitamin C, Vitamin C, Magnesium, Calcium, Multi-Mineral, Multivitamin. No added sugar. Write the type you want in your WhatsApp message."}},
+  // ---- Hair care ----
+  {id:"got2b", img:"got2b.jpg", cat:"hair", brand:"got2b", price:615,
+   name:{ar:"شامبو جاف سائل Liquid-to-Dry", en:"Dry shampoo Liquid-to-Dry spray"},
+   size:{ar:"١٥٠ مل", en:"150 ml"},
+   desc:{ar:"شامبو جاف سائل بعناية إضافية، ينعش الشعر بدون ما ينشف فروة الرأس وبدون بقايا ظاهرة. بدون سيليكون أو سلفات.", en:"Liquid dry shampoo with extra care: refreshes hair without drying the scalp and leaves no visible residue. No silicones or sulfates."}},
+  {id:"batiste", img:"batiste.jpg", cat:"hair", brand:"Batiste", price:615,
+   name:{ar:"شامبو جاف لفروة الرأس الحساسة", en:"Dry shampoo Sensitive Scalp"},
+   size:{ar:"٢٠٠ مل", en:"200 ml"},
+   desc:{ar:"شامبو جاف لطيف بدون عطر، مختبر جلديًا. ينعش الشعر ولطيف على فروة الرأس.", en:"Gentle, fragrance-free dry shampoo, dermatologically tested. Refreshes hair and is kind to the scalp."}},
+  {id:"langhaar", img:"langhaar.jpg", cat:"hair", brand:"Langhaarmädchen", price:530,
+   name:{ar:"شامبو جاف Pure Frische", en:"Dry shampoo Pure Frische"},
+   size:{ar:"٢٥٠ مل", en:"250 ml"},
+   desc:{ar:"شامبو جاف بتأثير مضاد للدهون وبدون بقايا ظاهرة. بدون سيليكون ونباتي.", en:"Dry shampoo with an anti-grease effect and no visible residue. Silicone-free and vegan."}},
+  {id:"balea", img:"balea.jpg", cat:"hair", brand:"Balea", price:450,
+   name:{ar:"شامبو جاف Soft Cotton", en:"Dry shampoo Soft Cotton"},
+   size:{ar:"٢٠٠ مل", en:"200 ml"},
+   desc:{ar:"شامبو جاف برائحة زهور ناعمة وانتعاش يدوم طويلًا. نباتي.", en:"Dry shampoo with a soft floral scent and long-lasting freshness. Vegan."}},
+  // ---- Skincare ----
   {id:"urea", img:"mixa-urea.jpg", cat:"skin", brand:"Mixa", price:1190,
    name:{ar:"كريم يوريا ١٠٪ سيكا ريبير+", en:"Urea Cica Repair+ cream 10%"},
    size:{ar:"٤٠٠ مل", en:"400 ml"},
@@ -200,16 +239,31 @@ const products = [
    name:{ar:"كريم مرطب أنتي ستريس للوجه", en:"Anti-Stress face moisturiser"},
    size:{ar:"٥٠ مل", en:"50 ml"},
    desc:{ar:"كريم وجه مرطب ومهدئ بالبانثينول والببتيدات للبشرة المرهقة. ترطيب حتى ٤٨ ساعة.", en:"Soothing face moisturiser with panthenol and peptides for stressed skin. Up to 48 h hydration."}},
-  {id:"sweetener", img:"sweetener.jpg", cat:"supp", brand:"Mivolis", price:205,
+  // ---- Healthy food ----
+  {id:"espresso", img:"espresso.jpg", cat:"food", brand:"dmBio", price:700,
+   name:{ar:"قهوة إسبريسو مطحونة عضوية", en:"Organic ground espresso"},
+   size:{ar:"٢٥٠ جم", en:"250 g"},
+   desc:{ar:"إسبريسو عضوي مطحون من حبوب أرابيكا ١٠٠٪، بنكهة غنية.", en:"Organic ground espresso from 100% Arabica beans, rich and aromatic."}},
+  {id:"chia-dmbio", img:"chia-dmbio.jpg", cat:"food", brand:"dmBio", price:580,
+   name:{ar:"بذور الشيا العضوية", en:"Organic chia seeds"},
+   size:{ar:"٣٠٠ جم", en:"300 g"},
+   desc:{ar:"بذور شيا عضوية غنية بأحماض أوميجا ٣. مناسبة للبودينج والزبادي والعصائر.", en:"Organic chia seeds, rich in omega-3 fatty acids. Great in pudding, yoghurt and smoothies."}},
+  {id:"chia-govinda", img:"chia-govinda.jpg", cat:"food", brand:"govinda", price:555,
+   name:{ar:"بذور الشيا العضوية", en:"Organic chia seeds"},
+   size:{ar:"", en:""},
+   desc:{ar:"بذور شيا عضوية بطعم خفيف يشبه المكسرات، غنية بأوميجا ٣ والألياف. للبودينج والمويسلي والخبز.", en:"Organic chia seeds with a light nutty taste, rich in omega-3 and fibre. For chia pudding, muesli and bread."}},
+  {id:"sweetener", img:"sweetener.jpg", cat:"food", brand:"Mivolis", price:190,
    name:{ar:"أقراص تحلية بدون سكر", en:"Sweetener tablets"},
    size:{ar:"١٢٠٠ قرص", en:"1,200 tablets"},
-   desc:{ar:"قرص واحد يعادل ملعقة سكر. مناسب للقهوة والشاي، في عبوة سهلة الاستخدام.", en:"One tablet equals one sugar cube. For coffee and tea, in an easy dispenser."}},
+   desc:{ar:"قرص واحد يعادل قطعة سكر. مناسب للقهوة والشاي، في عبوة سهلة الاستخدام.", en:"One tablet equals one sugar cube. For coffee and tea, in an easy dispenser."}},
 ];
 
 const cats = [
   {id:"all",  ar:"الكل", en:"All"},
-  {id:"skin", ar:"العناية بالبشرة", en:"Skincare"},
   {id:"supp", ar:"مكملات غذائية", en:"Supplements"},
+  {id:"hair", ar:"العناية بالشعر", en:"Hair care"},
+  {id:"skin", ar:"العناية بالبشرة", en:"Skincare"},
+  {id:"food", ar:"أغذية صحية", en:"Healthy food"},
   {id:"makeup", ar:"مكياج", en:"Makeup"},
 ];
 
@@ -258,7 +312,7 @@ function render() {
     <button class="card" type="button" data-id="${p.id}">
       <div class="ph"><img src="images/${p.img}" alt="${esc(p.name[lang])}" loading="lazy"></div>
       <div class="tx"><span class="brand">${esc(p.brand)}</span><h3>${esc(p.name[lang])}</h3>
-      <span class="size">${esc(p.size[lang])}</span><span class="price">${fmt(p.price)}<small>${t.cur}</small></span></div>
+      ${p.size[lang] ? `<span class="size">${esc(p.size[lang])}</span>` : ""}<span class="price">${fmt(p.price)}<small>${t.cur}</small></span></div>
     </button>`).join("") : `<p class="empty">${esc(t.none)}</p>`;
 }
 
